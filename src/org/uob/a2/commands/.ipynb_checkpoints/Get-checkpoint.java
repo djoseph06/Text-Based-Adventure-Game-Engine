@@ -13,5 +13,54 @@ import org.uob.a2.gameobjects.*;
  */
 public class Get extends Command {
 
+    private String item;
+     
+    
+
+   public Get(String item) { 
+
+  this.commandType = CommandType.GET;
+
+       this.value = item;
+   }
+
+       
+  public String execute(GameState gameState) {
+
+      Player player = gameState.getPlayer(); 
+         
+     Room currentRoom = gameState.getMap().getCurrentRoom();
+
+        if(gameState.getPlayer().hasEquipment(this.value)) {
+    Equipment pickedEquipment = gameState.getPlayer().getEquipment(this.value);
+            player.addEquipment(pickedEquipment); 
+              
+              currentRoom.removeEquipment(pickedEquipment); 
+
+              return this.value + "Pick up this equipment"; 
+        }
+
+      if(player.hasItem(this.value)) {
+
+      Item pickedItem = player.getItem(this.value);
+       
+      player.addItem(pickedItem); 
+       
+      currentRoom.removeItem(pickedItem); 
+       
+       return this.value + "pick this Item"; 
+      }
+
    
+            return "No item to pick";
+      
+      }
+  
+  
+
+    public String toString() {
+
+        return "GET" + this.value; 
+    }
 }
+  

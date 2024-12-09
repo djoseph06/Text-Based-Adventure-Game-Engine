@@ -11,8 +11,99 @@ import java.util.ArrayList;
  * </p>
  */
 public class Player {
-   
 
+private String name; 
+private ArrayList<Item> inventory;
+private ArrayList<Equipment> equipment;
+
+
+public Player() {}
+
+    
+public Player(String name) {
+    
+    this.name = name; 
+    this.inventory = new ArrayList<Item>();
+    this.equipment = new ArrayList<Equipment>();
+}
+
+public ArrayList<Item> getInventory() {
+    
+     return inventory; 
+ }
+    
+public boolean hasItem(String itemName)  {
+  for(Item item : inventory) {
+      if(item.getName().equalsIgnoreCase(itemName)) {
+
+       return true; 
+    }
+  }
+    
+
+        return false; 
+}
+    
+public Item getItem(String itemName) { 
+for(Item item : inventory) {
+    if(item.getName().equalsIgnoreCase(itemName)) {
+
+ return item;
+     }
+     
+}
+    
+return null; 
+}
+
+
+ public void addItem(Item item) { 
+ inventory.add(item); 
+ System.out.println("You picked up: " + item.getName()); 
+}
+
+    public void removeItem(Item item) {
+        inventory.remove(item);
+        System.out.println("You've dropped: " + item.getName()); 
+    }
+
+public ArrayList <Equipment> getEquipment() { 
+    
+    return equipment;  
+}
+     
+ public boolean hasEquipment(String equipmentName) {
+    for(Equipment equipment : equipment) {
+    if(equipment.getName().equalsIgnoreCase(equipmentName)) {
+    
+        return true; 
+    }
+}
+
+    
+    return false; 
+}       
+
+  public Equipment getEquipment(String equipmentName) {
+      for(Equipment equipment : equipment) {
+      if(equipment.getName().equalsIgnoreCase(equipmentName)) {
+
+         return equipment; 
+      }
+}
+    
+    return null; 
+}
+
+public void addEquipment(Equipment equipment) {
+    this.equipment.add(equipment); 
+System.out.println("You've equipped: " + equipment.getName()); 
+}
+
+public void removeEquipment(Equipment equipment) {
+     this.equipment.remove(equipment); 
+ }
+    
     /**
      * Returns a string representation of the player's current state, including their name,
      * inventory, and equipment descriptions.

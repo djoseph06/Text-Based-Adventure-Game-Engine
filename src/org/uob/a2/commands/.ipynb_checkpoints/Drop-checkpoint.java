@@ -12,5 +12,55 @@ import org.uob.a2.gameobjects.*;
  */
 public class Drop extends Command {
 
-   
+private String item; 
+
+
+    public Drop(String item ) { 
+
+        this.value = item;
+        this.commandType = commandType.DROP;
+
+    }
+
+        
+        
+    public String execute(GameState gameState) { 
+
+     Player player = gameState.getPlayer(); 
+         
+     Room currentRoom = gameState.getMap().getCurrentRoom();
+
+  if(player.hasItem(this.value)) {
+      
+      Item droppedItem = player.getItem(this.value);
+      
+      player.removeItem(droppedItem); 
+      
+      currentRoom.addItem(droppedItem);
+
+          return this.value + "Item has been removed and dropped in the room \n You don't have the item: " + this.value;
+  
+  }
+
+ 
+     
+  if(gameState.getPlayer().hasEquipment(this.value)) {
+
+          
+              Equipment droppedEquipment = gameState.getPlayer().getEquipment(this.value);
+              
+              player.removeEquipment(droppedEquipment); 
+              
+              currentRoom.addEquipment(droppedEquipment); 
+
+              return value + "Equipment removed";
+  }
+   return  "No such equipment exists";
 }
+ 
+
+    public String toString() {
+          return "DROP" + this.value; 
+      }
+      
+}     

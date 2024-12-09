@@ -1,7 +1,55 @@
 package org.uob.a2.gameobjects;
 
 public class Equipment extends GameObject implements Usable {
-   
+
+protected UseInformation useInformation; 
+
+    
+public Equipment(String id, String name, String description, boolean hidden, UseInformation useInformation)  {
+
+    super(id, name, description, hidden); 
+    
+    this.useInformation = useInformation; 
+
+    }
+
+
+public void setUseInformation(UseInformation useInformation) {
+    
+    this.useInformation = useInformation;
+    }
+
+
+public UseInformation getUseInformation() {
+
+    return useInformation; 
+}
+    
+public String use(GameObject target, GameState gameState) {
+
+    /* gameState.getMap().getCurrentRoom().getItem(useInformation.getResult()).setHidden(false); 
+
+    return useInformation.getMessage(); */
+
+    String resultMessage = useInformation.getMessage();
+
+        
+        Item targetItem = gameState.getMap().getCurrentRoom().getItem(useInformation.getResult());
+
+        if (targetItem != null) {
+        
+            targetItem.setHidden(false);  
+
+            
+            return resultMessage;
+        
+        } else {
+            
+            return "The item " + useInformation.getResult() + " is not in this room.";
+}
+}
+
+
     /**
      * Returns a string representation of this equipment, including the attributes inherited from {@code GameObject}
      * and the associated use information.

@@ -12,5 +12,66 @@ import java.util.ArrayList;
  */
 public class Tokeniser {
 
-   
+private ArrayList<Token> tokens; 
+
+public Tokeniser() {}
+
+public ArrayList<Token> getTokens() {
+
+    return tokens; 
+    
 }
+   public String sanitise(String s) {
+
+    return s.trim().toLowerCase(); 
+}
+
+    public void tokenise(String s) {
+
+       this.tokens = new ArrayList<>(); 
+
+        s = sanitise(s); 
+
+        String[] words = s.split("\\s+"); 
+
+        for(String word : words) {
+            TokenType tokenType;
+
+   switch(word) {
+
+       case "move": 
+           tokenType = TokenType.MOVE;
+           break; ; 
+       case "get":
+           tokenType = TokenType.GET;
+           break; 
+       case "drop":
+           tokenType = TokenType.DROP; 
+           break; 
+       case "quit":
+           tokenType = TokenType.QUIT; 
+           break; 
+       case "use":
+           tokenType = TokenType.USE; 
+           break;
+       case "or":
+       case "with":
+       case "on":
+           tokenType = TokenType.PREPOSITION;
+           break; 
+       case "command":
+           tokenType = TokenType.EOL;
+    default:
+           tokenType = TokenType.VAR; 
+   }
+
+            tokens.add(new Token(tokenType, word)); 
+        }
+    }
+
+}
+
+        
+
+            
+    

@@ -12,5 +12,42 @@ import org.uob.a2.gameobjects.*;
  */
 public class Use extends Command {
 
-  
+    private String equipmentName; 
+    private String target; 
+
+  public Use(String equipmentName, String target) {
+
+    this.equipmentName = equipmentName; 
+    this.value = target;
+    commandType = CommandType.USE;
 }
+
+public String execute(GameState gameState) {
+     Player player = gameState.getPlayer(); 
+    
+    if(!player.hasEquipment(this.value)) {
+        
+        System.out.println("You don't have the equipment " + this.value);
+    }
+
+    Equipment equipment = player.getEquipment(this.value); 
+    
+    Room currentRoom = gameState.getCurrentRoom(); 
+
+    GameObject targetObject = gameState.getMap().getCurrentRoom().getFeatureByName(target);
+    if(targetObject == null) {
+        return "The target " + target + "is not in this room."; 
+    }
+
+    String result = equipment.use(targetObject, gameState); 
+    return (result != null) ? result : "You used the " + equipmentName + "on " + target; 
+}
+    
+    @Override 
+    public String toString() {
+        
+        return "USE " + this.value + " on " + target;
+    }
+}
+
+        

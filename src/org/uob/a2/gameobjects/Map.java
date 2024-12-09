@@ -14,8 +14,55 @@ import org.uob.a2.utils.*;
  * The map allows for navigation between rooms, adding new rooms, and managing the current room context.
  * </p>
  */
-public class Map {
-  
+
+public class Map { 
+
+    private Room currentRoom;
+
+    private ArrayList <Room> rooms;
+
+    private HashMap <String, Room> map;
+
+    public Map() {
+
+    this.map = new HashMap<>();
+    this.rooms = new ArrayList<>(); 
+    }
+
+    public Room getCurrentRoom() { 
+
+    return this.currentRoom;  
+    
+    }
+
+public void addRoom(Room room) {
+    rooms.add(room);
+    this.map.put(room.getId(), room); 
+}
+    
+public void setCurrentRoom(String roomId) { 
+    
+ 
+ this.currentRoom = map.get(roomId); 
+}
+        
+public void displayMap() {
+
+    System.out.println("Map display");
+     for (Room room : rooms) {
+        System.out.println("Room ID: " + room.getId());
+        System.out.println("Room Name: " + room.getName());
+        System.out.println("Room Description: " + room.getDescription()); 
+        System.out.println();    
+     }
+}
+ 
+             
+     
+
+ 
+
+            
     /**
      * Returns a string representation of the map, including all rooms.
      *

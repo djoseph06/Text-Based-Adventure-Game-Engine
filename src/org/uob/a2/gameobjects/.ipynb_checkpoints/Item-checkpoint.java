@@ -8,7 +8,25 @@ package org.uob.a2.gameobjects;
  * This class inherits common properties from {@code GameObject}.
  * </p>
  */
-public class Item extends GameObject {
+public class Item extends GameObject {  
+
+ Item(String id, String name, String description, boolean hidden) {
+
+ super(id, name, description, hidden); 
+
+     this.hidden = hidden;
+    
+ }
+
+    public boolean getHidden() {
+        return hidden;
+    }
+
+    public void setHidden(boolean hidden) {
+        this.hidden = hidden;
+    }
+ 
+
 
      /**
      * Returns a string representation of the item by calling the superclass's {@code toString} method.

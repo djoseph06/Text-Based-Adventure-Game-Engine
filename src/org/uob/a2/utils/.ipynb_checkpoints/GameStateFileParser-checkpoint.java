@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+
 import org.uob.a2.gameobjects.*;
 
 /**
@@ -15,6 +16,14 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class GameStateFileParser {
-
    
 }
+     public static GameState parse(String filename) {
+         GameState gameState = new GameState(); 
+     }
+}
+      
+}
+        
+  
+

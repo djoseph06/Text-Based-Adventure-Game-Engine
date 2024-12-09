@@ -9,8 +9,17 @@ package org.uob.a2.gameobjects;
  * are initially hidden or visible to the player.
  * </p>
  */
-public class Container extends Feature {
+public class Container extends Feature { 
+ 
+    public Container(String id, String name, String description, boolean hidden) {
 
+    super(id, name, description, hidden); 
+    }
+
+
+
+
+    
     
     /**
      * Returns a string representation of the container.
@@ -23,7 +32,7 @@ public class Container extends Feature {
                 "id='" + getId() + '\'' +
                 ", name='" + getName() + '\'' +
                 ", description='" + getDescription() + '\'' +
-                ", hidden=" + isHidden() +
+                ", hidden=" + getHidden() +
                 '}';
     
     }

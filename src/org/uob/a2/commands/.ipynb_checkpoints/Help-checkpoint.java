@@ -13,5 +13,56 @@ import org.uob.a2.gameobjects.*;
  */
 public class Help extends Command {
 
-  
+  private String Topic; 
+
+
+    public Help(String topic) {
+
+   this.value = topic; 
+  this.commandType = CommandType.HELP; 
+
 }
+ public String execute(GameState gameState) {
+
+     String topic = this.value.toLowerCase(); 
+
+     switch (topic) {
+         case "move":
+             return "MOVE [direction] - Move to a specified direction\n"
+                    + "You can move between rooms by using directions north, east, west and south\n";
+  
+           case "get": 
+             return "GET [item] - get an item from current room\n"
+                     + "To pick up item, use it's name\n"; 
+
+
+         case "drop":
+             return "DROP [item] - drop an item in current room\n"
+                   + "To drop an item, specify name\n";
+
+         case "help": 
+                 return "HELP - show this message\n";
+
+         default:
+             return "Available commands:\n"
+                    + "MOVE [direction]\n"
+                    + "GET [item]\n"
+                    + "DROP [item]\n"
+                    + "HELP\n";
+                    
+        }
+ }
+
+        public String toString() {   
+
+            return "HELP" + this.value; 
+
+                }
+ }
+
+
+
+
+
+             
+                    
