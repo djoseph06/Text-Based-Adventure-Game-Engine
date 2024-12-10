@@ -34,11 +34,17 @@ public String use(GameObject target, GameState gameState) {
     String resultMessage = useInformation.getMessage();
 
         
-        Item targetItem = gameState.getMap().getCurrentRoom().getItem(useInformation.getResult());
+        Item resultItem = gameState.getMap().getCurrentRoom().getItem(useInformation.getResult());
+        Feature targetItem = gameState.getMap().getCurrentRoom().getFeature(useInformation.getTarget());
+    System.out.println("test result:" + useInformation.getResult());    
+    System.out.println("test target:" + targetItem);
+    System.out.println("test msg:" + resultMessage);
 
-        if (targetItem != null) {
         
-            targetItem.setHidden(false);  
+
+        if (resultItem != null && targetItem != null && targetItem == target ) {
+        
+            resultItem.setHidden(false);  
 
             
             return resultMessage;

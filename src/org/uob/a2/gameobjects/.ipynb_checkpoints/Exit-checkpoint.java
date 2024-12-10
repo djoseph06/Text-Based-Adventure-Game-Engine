@@ -9,28 +9,29 @@ package org.uob.a2.gameobjects;
  */
 public class Exit extends GameObject {
 
-    private Room nextRoom; 
+    private String nextRoom; 
     
     private String direction; 
 
-    public Exit(String id, String name, String direction, String description, Room nextRoom, boolean hidden) { 
+    public Exit(String id, String name, String description, String nextRoom, boolean hidden) { 
 
     super(id, name, description, hidden);  
 
         this.nextRoom = nextRoom;
-        this.direction = direction;
     }
 
 public String getDirection() {
     return direction;
     }
 
-public Room getNextRoom() {
+public String getNextRoom() {
 
     return nextRoom; 
 }
 
-
+public void setDirection(String direction) {
+        this.direction = direction;
+    }
 
 
 

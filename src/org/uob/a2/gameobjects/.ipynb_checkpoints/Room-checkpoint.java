@@ -12,6 +12,7 @@ import java.util.ArrayList;
  */
 public class Room extends GameObject{
 
+private String nextRoom; 
 private ArrayList<Item> items;
 private ArrayList<Equipment> equipment;
 private ArrayList<Feature> features; 
@@ -23,27 +24,26 @@ private ArrayList<GameObject> all;
 
     super(id, name, description, hidden);  
 
-        this.items = new ArrayList<>(); 
-        this.equipment = new ArrayList<>();
-        this.exits = new ArrayList<>();
-        this.features = new ArrayList<>();
-        this.all = new ArrayList<>();  
+        this.items = new ArrayList<Item>(); 
+        this.equipment = new ArrayList<Equipment>();
+        this.exits = new ArrayList<Exit>();
+        this.features = new ArrayList<Feature>();
+        this.all = new ArrayList<GameObject>();  
     }
-
- public Room getNextRoom(String direction) {
-    for (Exit exit : exits) {
-    if (exit.getDirection().equalsIgnoreCase(direction)) {
-    
-    return exit.getNextRoom();  
-            }
-        }
-        return null;  
-    } 
 
 
 public ArrayList<Exit> getExits() {
 
     return exits; 
+}
+
+    public Exit getExitByDirection(String direction) {
+    for (Exit exit : exits) {
+        if (exit.getDirection().equalsIgnoreCase(direction)) {
+            return exit;
+        }
+    }
+    return null;
 }
 
 public void addExit(Exit exit) {
@@ -58,7 +58,7 @@ public ArrayList<Item> getItems() {
 
 public Item getItem(String id) { 
  for(Item item : items) {
-        if(item.getName().equalsIgnoreCase(name)){
+        if(item.getId().equalsIgnoreCase(id)){
 
             return item; 
                 

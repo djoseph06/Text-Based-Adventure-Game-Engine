@@ -13,7 +13,12 @@ public class GameState {
     private Map map;
     private Player player; 
 
+    public GameState() {
+
+    }
+        
     public GameState(Map map, Player player) {
+
 
         this.map = map; 
         this.player = player; 

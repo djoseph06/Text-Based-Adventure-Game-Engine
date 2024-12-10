@@ -10,7 +10,7 @@ package org.uob.a2.gameobjects;
  */
 public class Item extends GameObject {  
 
- Item(String id, String name, String description, boolean hidden) {
+ public Item(String id, String name, String description, boolean hidden) {
 
  super(id, name, description, hidden); 
 

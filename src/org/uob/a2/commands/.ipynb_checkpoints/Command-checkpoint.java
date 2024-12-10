@@ -19,7 +19,7 @@ public CommandType commandType;
 public String value;    
 
 public Command() { 
-   this.commandType = CommandType.UNKNOWN;  // or any default CommandType
+    // or any default CommandType
    this.value = "";
     }     
 

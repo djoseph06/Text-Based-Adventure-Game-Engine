@@ -72,7 +72,7 @@ switch (commandType) {
         return new Help(argument); 
 
     case "quit":
-        return new Quit(argument); 
+        return new Quit(); 
 
         default:
 

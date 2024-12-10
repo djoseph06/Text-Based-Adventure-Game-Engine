@@ -19,7 +19,7 @@ public class Get extends Command {
 
    public Get(String item) { 
 
-  this.commandType = CommandType.GET;
+  this.commandType = CommandType.valueOf("GET");
 
        this.value = item;
    }
@@ -27,38 +27,36 @@ public class Get extends Command {
        
   public String execute(GameState gameState) {
 
-      Player player = gameState.getPlayer(); 
-         
-     Room currentRoom = gameState.getMap().getCurrentRoom();
-
-        if(gameState.getPlayer().hasEquipment(this.value)) {
-    Equipment pickedEquipment = gameState.getPlayer().getEquipment(this.value);
-            player.addEquipment(pickedEquipment); 
-              
-              currentRoom.removeEquipment(pickedEquipment); 
-
-              return this.value + "Pick up this equipment"; 
+      Player player = gameState.getPlayer();
+        Room currentRoom = gameState.getMap().getCurrentRoom();
+        
+        // Check if the player already has the item
+        if (player.hasItem(this.value)) {
+            return "You already have " + this.value;
         }
 
-      if(player.hasItem(this.value)) {
+        // Check if the item exists in the room
+        Item item = currentRoom.getItemByName(this.value);
+        if (item != null) {
+            player.addItem(item);
+            currentRoom.removeItem(item);
+            return "You pick up: " + this.value;
+        }
 
-      Item pickedItem = player.getItem(this.value);
-       
-      player.addItem(pickedItem); 
-       
-      currentRoom.removeItem(pickedItem); 
-       
-       return this.value + "pick this Item"; 
-      }
+        // Check if the equipment exists in the room
+        Equipment equipment = currentRoom.getEquipmentByName(this.value);
+        if (equipment != null) {
+            player.addEquipment(equipment);
+            currentRoom.removeEquipment(equipment);
+            return "You pick up: " + this.value;
+        }
 
-   
-            return "No item to pick";
+        // If the item or equipment doesn't exist in the room
+        return "No " + this.value + " to get.";
+    }
       
-      }
   
-  
-
-    public String toString() {
+  public String toString() {
 
         return "GET" + this.value; 
     }

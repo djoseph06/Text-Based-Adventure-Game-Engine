@@ -17,7 +17,7 @@ public Status(String topic) {
 
     this.value = topic; 
 
-    commandType = CommandType.STATUS; 
+    commandType = CommandType.valueOf("STATUS"); 
   
 }
 

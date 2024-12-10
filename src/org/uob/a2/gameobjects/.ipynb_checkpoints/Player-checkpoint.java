@@ -27,6 +27,11 @@ public Player(String name) {
     this.equipment = new ArrayList<Equipment>();
 }
 
+    public String getName() {
+
+        return name; 
+    } 
+
 public ArrayList<Item> getInventory() {
     
      return inventory; 

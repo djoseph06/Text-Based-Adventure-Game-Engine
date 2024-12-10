@@ -18,7 +18,7 @@ private String item;
     public Drop(String item ) { 
 
         this.value = item;
-        this.commandType = commandType.DROP;
+        this.commandType = commandType.valueOf("DROP"); 
 
     }
 
@@ -38,13 +38,14 @@ private String item;
       
       currentRoom.addItem(droppedItem);
 
-          return this.value + "Item has been removed and dropped in the room \n You don't have the item: " + this.value;
+        return "You drop: " + this.value; 
+        
   
   }
 
- 
+
      
-  if(gameState.getPlayer().hasEquipment(this.value)) {
+  if(player.hasEquipment(this.value)) {
 
           
               Equipment droppedEquipment = gameState.getPlayer().getEquipment(this.value);
@@ -53,9 +54,9 @@ private String item;
               
               currentRoom.addEquipment(droppedEquipment); 
 
-              return value + "Equipment removed";
+              return "You drop: " + this.value; 
   }
-   return  "No such equipment exists";
+   return  "You cannot drop: " + this.value;
 }
  
 

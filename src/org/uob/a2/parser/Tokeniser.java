@@ -35,13 +35,13 @@ public ArrayList<Token> getTokens() {
         String[] words = s.split("\\s+"); 
 
         for(String word : words) {
-            TokenType tokenType;
+            TokenType tokenType = TokenType.VAR; 
 
    switch(word) {
 
        case "move": 
            tokenType = TokenType.MOVE;
-           break; ; 
+           break; 
        case "get":
            tokenType = TokenType.GET;
            break; 
@@ -54,22 +54,24 @@ public ArrayList<Token> getTokens() {
        case "use":
            tokenType = TokenType.USE; 
            break;
-       case "or":
-       case "with":
-       case "on":
-           tokenType = TokenType.PREPOSITION;
-           break; 
-       case "command":
-           tokenType = TokenType.EOL;
-    default:
-           tokenType = TokenType.VAR; 
+      
+      default:
+          if ("on".equals(word) || "with".equals(word)) {
+                tokenType = TokenType.PREPOSITION;
+                    }
+            break;
    }
 
-            tokens.add(new Token(tokenType, word)); 
+           tokens.add(new Token(tokenType, word));
         }
-    }
 
+        // Add the End of Line token
+        tokens.add(new Token(TokenType.EOL, ""));
+    }
 }
+
+
+           
 
         
 

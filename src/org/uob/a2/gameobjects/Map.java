@@ -35,6 +35,16 @@ public class Map {
     
     }
 
+    public Room getRoom(String roomId) {
+    for (Room room : rooms) {
+        if (room.getId().equals(roomId)) {
+            return room;
+        }
+    }
+    return null;
+}
+
+
 public void addRoom(Room room) {
     rooms.add(room);
     this.map.put(room.getId(), room); 

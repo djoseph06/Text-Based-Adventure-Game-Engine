@@ -19,20 +19,22 @@ public class Help extends Command {
     public Help(String topic) {
 
    this.value = topic; 
-  this.commandType = CommandType.HELP; 
+  this.commandType = CommandType.valueOf("HELP"); 
 
 }
  public String execute(GameState gameState) {
 
      String topic = this.value.toLowerCase(); 
 
+     System.out.println("Welcome to the game!"); 
+
      switch (topic) {
          case "move":
-             return "MOVE [direction] - Move to a specified direction\n"
+             return " MOVE Command: use the 'move' command to move in the specified direction \n"
                     + "You can move between rooms by using directions north, east, west and south\n";
   
            case "get": 
-             return "GET [item] - get an item from current room\n"
+             return "GET get an item from current room\n"
                      + "To pick up item, use it's name\n"; 
 
 
@@ -43,13 +45,14 @@ public class Help extends Command {
          case "help": 
                  return "HELP - show this message\n";
 
-         default:
+         case "":
              return "Available commands:\n"
                     + "MOVE [direction]\n"
                     + "GET [item]\n"
                     + "DROP [item]\n"
                     + "HELP\n";
-                    
+         default:
+             return "No help available for the topic: unknown"; 
         }
  }
 

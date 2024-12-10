@@ -14,26 +14,35 @@ public class Quit extends Command {
 
     public Quit() { 
 
-       this.commandType = CommandType.QUIT; // Directly assigning commandType here
+       this.commandType = CommandType.valueOf("QUIT"); // Directly assigning commandType here
        this.value = "";
 
     }
 
     public String execute(GameState gameState) {
-         System.out.println("GAME OVER - Thanks for playing"); 
 
-        String inventory = gameState.getPlayer().getInventory().isEmpty() ? "No items in inventory" : "Inventory: " + gameState.getPlayer().getInventory(); 
+        Player player = gameState.getPlayer();
+        String result = "Game over: Thanks for playing!\n";
 
-        String equipment = gameState.getPlayer().getEquipment().isEmpty() ? "You don't have any equipments" : "Equipment: " + gameState.getPlayer().getEquipment(); 
+        // Check if the player has any items in the inventory
+        if (!player.getInventory().isEmpty()) {
+            result += "Your inventory:\n";
+            for (Item item : player.getInventory()) {
+                result += " > " + item.getName() + ": " + item.getDescription() + "\n";
+            }
+        } else {
+            result += "You have no items in your inventory.\n";
+        }
 
-        return equipment + "\n" + inventory; 
-
-                }
+        // Return the result which includes the game-over message and the inventory status
+        return result;
+    }
+                
     
 
-                public String toString() {
+ public String toString() {
 
-                return "QUIT"; 
+ return "QUIT"; 
             }
-        }
+} 
         

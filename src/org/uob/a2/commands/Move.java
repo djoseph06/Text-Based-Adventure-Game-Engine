@@ -12,33 +12,33 @@ import org.uob.a2.gameobjects.*;
  */
 public class Move extends Command {
 
-private String Direction; 
+private String direction; 
 
   
 public Move(String direction) {
- this.value = direction;
-this.commandType = CommandType.MOVE;
-
+ this.direction = direction;
+ this.commandType = CommandType.valueOf("MOVE");
 }
-
-public String execute(GameState gameState) {
-
-    Player player = gameState.getPlayer(); 
-    Room currentRoom = gameState.getMap().getCurrentRoom(); 
-
-    Room nextRoom = currentRoom.getNextRoom(this.value); 
-
-    gameState.getMap().setCurrentRoom(nextRoom.getName()); 
-
-    if(nextRoom != null) {
-
-        return "You have moved to " + nextRoom.getName() + "There are" + nextRoom.getDescription(); 
     
-    } else {
+public String execute(GameState gameState) {
+    Room currentRoom = gameState.getMap().getCurrentRoom();
 
-        return "You cannot move in this direction"; 
+        // Find the exit in the specified direction
+        Exit exit = currentRoom.getExitByDirection(direction);
+        if (exit == null || exit.getHidden()) {
+            return "No exit found in that direction.";
+        }
+
+        // Update the current room to the next room
+        Room nextRoom = gameState.getMap().getRoom(exit.getNextRoom());
+        if (nextRoom == null) {
+            return "The next room is inaccessible.";
+        }
+
+        gameState.getMap().setCurrentRoom(nextRoom.getId());
+        return "Moving towards " + direction + "\n";
     }
-}
+
 
 @Override
     public String toString() {
