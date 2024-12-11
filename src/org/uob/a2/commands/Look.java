@@ -20,9 +20,7 @@ private String target;
        this.commandType = CommandType.valueOf("LOOK"); 
 }
 
-  public String execute(GameState gameState) {
-        
-    
+public String execute(GameState gameState) {
         Room currentRoom = gameState.getMap().getCurrentRoom();
 
         // Default behavior is to "look" at the room if no target is provided
@@ -31,7 +29,7 @@ private String target;
         switch (target.toLowerCase()) {
             case "room":
                 String roomDescription = "You are in the " + currentRoom.getName() + "\n" + currentRoom.getDescription() + "\n";
-                
+
                 // Show items in the room
                 if (!currentRoom.getItems().isEmpty()) {
                     roomDescription += "Items in this room:\n";
@@ -52,11 +50,19 @@ private String target;
                     }
                 }
 
-                // If the room is empty, return a message saying there is nothing visible
-                return roomDescription.isEmpty() ? "There is nothing visible in the room" : roomDescription;
+                // Show exits in the room
+                if (!currentRoom.getExits().isEmpty()) {
+                    roomDescription += "Exits in this room:\n";
+                    for (Exit exit : currentRoom.getExits()) {
+                        if (!exit.getHidden()) {
+                            roomDescription += exit.getName() + ": " + exit.getDescription() + "\n";
+                        }
+                    }
+                }
+
+                return roomDescription.trim();
 
             case "features":
-                // Show features in the room
                 String featuresDescription = "";
                 if (currentRoom.getFeatures().isEmpty()) {
                     featuresDescription = "There are no features visible in this room.";
@@ -68,10 +74,9 @@ private String target;
                         }
                     }
                 }
-                return featuresDescription;
+                return featuresDescription.trim();
 
             case "exits":
-                // Show exits in the room
                 String exitsDescription = "";
                 if (currentRoom.getExits().isEmpty()) {
                     exitsDescription = "No exits in this room.";
@@ -83,38 +88,37 @@ private String target;
                         }
                     }
                 }
-                return exitsDescription;
+                return exitsDescription.trim();
 
             default:
-                // Look for a specific item, feature, or equipment in the room
+                // Look for a specific item
                 Item item = currentRoom.getItemByName(this.value);
                 if (item != null && !item.getHidden()) {
                     return "Item: " + item.getName() + "\n" + item.getDescription();
                 }
 
+                // Look for a specific feature
                 Feature feature = currentRoom.getFeatureByName(this.value);
                 if (feature != null && !feature.getHidden()) {
                     return "Feature: " + feature.getName() + "\n" + feature.getDescription();
                 }
 
+                // Look for specific equipment
                 Equipment equipment = currentRoom.getEquipmentByName(this.value);
                 if (equipment != null && !equipment.getHidden()) {
                     return "Equipment: " + equipment.getName() + "\n" + equipment.getDescription();
                 }
 
-                // If nothing is found, return a message indicating the item was not found
-                return "There is nothing called '" + this.value + "' in the room.";
+                // If no match is found, return an empty string
+                return "";
         }
     }
 
-    // Returns the string representation of the "look" command
     @Override
     public String toString() {
         return "LOOK " + (this.value != null ? this.value : "");
     }
 }
-
-
 
 
 

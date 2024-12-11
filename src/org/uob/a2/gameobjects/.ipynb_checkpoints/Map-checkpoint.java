@@ -46,27 +46,55 @@ public class Map {
 
 
 public void addRoom(Room room) {
+    System.out.println("adding room");
     rooms.add(room);
     this.map.put(room.getId(), room); 
 }
     
 public void setCurrentRoom(String roomId) { 
-    
  
  this.currentRoom = map.get(roomId); 
 }
+    
+ public ArrayList<Room> getRooms() {
+        return this.rooms; 
+    }
         
-public void displayMap() {
+public String displayMap() {
+        // int gridSize = 6;
+        // char[][] grid = new char[gridSize][gridSize];
 
-    System.out.println("Map display");
-     for (Room room : rooms) {
-        System.out.println("Room ID: " + room.getId());
-        System.out.println("Room Name: " + room.getName());
-        System.out.println("Room Description: " + room.getDescription()); 
-        System.out.println();    
-     }
-}
- 
+        // // Fill the grid with spaces
+        // for (int i = 0; i < gridSize; i++) {
+        //     for (int j = 0; j < gridSize; j++) {
+        //         grid[i][j] = ' ';
+        //     }
+        // }
+
+        // // Populate the grid with rooms
+        // for (Room room : rooms) {
+        //     int x = room.getX(); // Assuming Room has coordinates x and y
+        //     int y = room.getY();
+        //     if (room.getId().equals(currentRoomId)) {
+        //         grid[y][x] = 'X'; // Current room
+        //     } else if (!room.isHidden()) {
+        //         grid[y][x] = '.'; // Discovered room
+        //     }
+        // }
+
+        // // Build the map as a string
+        // StringBuilder mapDisplay = new StringBuilder("Display of the Map:\n");
+        // for (int i = 0; i < gridSize; i++) {
+        //     for (int j = 0; j < gridSize; j++) {
+        //         mapDisplay.append(grid[i][j]);
+        //     }
+        //     mapDisplay.append("\n");
+        // }
+
+        // return mapDisplay.toString();
+    return null;
+    }
+
              
      
 

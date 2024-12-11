@@ -12,54 +12,46 @@ import org.uob.a2.gameobjects.*;
  */
 public class Drop extends Command {
 
-private String item; 
+ 
 
-
+   
     public Drop(String item ) { 
 
         this.value = item;
-        this.commandType = commandType.valueOf("DROP"); 
+        this.commandType = CommandType.valueOf("DROP"); 
 
     }
+        @Override
+        public String execute(GameState gameState) {
+        Player player = gameState.getPlayer();
+        Room currentRoom = gameState.getMap().getCurrentRoom();
 
+
+        System.out.println("Attempting to drop item: " + this.value);
+
+        // Check if the player has the item to drop
+        if (player.hasItem(this.value)) {
+            Item droppedItem = player.getItem(this.value); // Get the item using this.value
+            player.removeItem(droppedItem); // Remove the item from the player
+            currentRoom.addItem(droppedItem); // Add item to the room
+            return "You drop: " + this.value; // Success message
+        }
+
+        // If not an item, check if it's equipment
+        if (player.hasEquipment(this.value)) {
+            Equipment droppedEquipment = player.getEquipment(this.value); // Get the equipment using this.value
+            player.removeEquipment(droppedEquipment); // Remove the equipment from the player
+            currentRoom.addEquipment(droppedEquipment); // Add equipment to the room
+            return "You drop: " + this.value; // Success message
+        }
         
-        
-    public String execute(GameState gameState) { 
+            
+        // If the item is neither in the player's inventory nor equipment
+        return "You cannot drop: " + this.value; // Error message
+    }
 
-     Player player = gameState.getPlayer(); 
-         
-     Room currentRoom = gameState.getMap().getCurrentRoom();
-
-  if(player.hasItem(this.value)) {
-      
-      Item droppedItem = player.getItem(this.value);
-      
-      player.removeItem(droppedItem); 
-      
-      currentRoom.addItem(droppedItem);
-
-        return "You drop: " + this.value; 
-        
-  
-  }
-
-
-     
-  if(player.hasEquipment(this.value)) {
-
-          
-              Equipment droppedEquipment = gameState.getPlayer().getEquipment(this.value);
-              
-              player.removeEquipment(droppedEquipment); 
-              
-              currentRoom.addEquipment(droppedEquipment); 
-
-              return "You drop: " + this.value; 
-  }
-   return  "You cannot drop: " + this.value;
-}
  
-
+    @Override 
     public String toString() {
           return "DROP" + this.value; 
       }

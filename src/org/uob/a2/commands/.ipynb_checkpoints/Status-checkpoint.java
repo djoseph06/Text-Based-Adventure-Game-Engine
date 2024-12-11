@@ -23,35 +23,60 @@ public Status(String topic) {
 
     public String execute(GameState gameState) {
 
-        Player player = gameState.getPlayer();
-        Room currentRoom = gameState.getMap().getCurrentRoom(); 
+           Player player = gameState.getPlayer();
 
-        String statusMessage = "Player status update:\n "; 
-            statusMessage += "Current Room: " + currentRoom.getName(); 
-            statusMessage += "Room description: " + currentRoom.getDescription(); 
+        // Default to "player" status if no topic is provided
+        String topic = (this.value == null || this.value.isEmpty()) ? "player" : this.value.toLowerCase();
 
-        if(!player.getInventory().isEmpty()) {
-            statusMessage += "Inventory:\n";
+        switch (topic) {
+            case "inventory":
+                String inventoryStatus = "Inventory:\n";
 
-        for(Item item : player.getInventory()) {
+                // Add items to the inventory status
+                for (Item item : player.getInventory()) {
+                    inventoryStatus += item.getName() + ": " + item.getDescription() + "\n";
+                }
 
-            statusMessage += " " + item.getName() + item.getDescription() + "\n";
-    }
-        } else {
-        statusMessage += "Inventory: Empty";
+                // Add equipment to the inventory status
+                for (Equipment equipment : player.getEquipment()) {
+                    inventoryStatus += equipment.getName() + ": " + equipment.getDescription() + "\n";
+                }
 
-            }
-    
-    return statusMessage; 
+                // If inventory is empty
+                if (inventoryStatus.equals("Inventory:\n")) {
+                    inventoryStatus = "Inventory: Empty";
+                }
 
+                return inventoryStatus;
+
+            case "player":
+                // Return basic player information
+                return "Player: " + player.getName();
+
+            default:
+                // Check for specific items
+                Item item = player.getItem(this.value);
+                if (item != null) {
+                    return item.getDescription();
+                }
+
+                // Check for specific equipment
+                Equipment equipment = player.getEquipment(this.value);
+                if (equipment != null) {
+                    return equipment.getDescription();
+                }
+
+                // Invalid topic, return an empty string
+                return "";
+        }
     }
 
     @Override
     public String toString() {
-    
-   return "STATUS" + this.value; 
+        return "STATUS " + (this.value != null ? this.value : "");
     }
 }
+
 
 
 

@@ -13,50 +13,49 @@ import org.uob.a2.gameobjects.*;
  */
 public class Help extends Command {
 
-  private String Topic; 
+  private String value; 
 
 
     public Help(String topic) {
 
-   this.value = topic; 
+   this.value = topic != null ? topic : ""; 
   this.commandType = CommandType.valueOf("HELP"); 
 
 }
  public String execute(GameState gameState) {
-
-     String topic = this.value.toLowerCase(); 
-
-     System.out.println("Welcome to the game!"); 
-
-     switch (topic) {
-         case "move":
-             return " MOVE Command: use the 'move' command to move in the specified direction \n"
-                    + "You can move between rooms by using directions north, east, west and south\n";
-  
-           case "get": 
-             return "GET get an item from current room\n"
-                     + "To pick up item, use it's name\n"; 
-
-
-         case "drop":
-             return "DROP [item] - drop an item in current room\n"
-                   + "To drop an item, specify name\n";
-
-         case "help": 
-                 return "HELP - show this message\n";
-
-         case "":
-             return "Available commands:\n"
-                    + "MOVE [direction]\n"
-                    + "GET [item]\n"
-                    + "DROP [item]\n"
-                    + "HELP\n";
-         default:
-             return "No help available for the topic: unknown"; 
+     if (this.value.isEmpty()) {
+            return "Welcome to the game!\n"
+                   +"Available commands:\n"
+                   + "MOVE [direction]\n"
+                   + "GET \n"
+                   + "DROP\n"
+                   + "HELP\n";
         }
- }
 
-        public String toString() {   
+        String topic = this.value != null ? this.value.toLowerCase() : ""; // Convert to lowercase for case-insensitive comparison
+
+        switch (topic) {
+            case "move":
+                return "MOVE Command: Use the 'move' command to move in the specified direction. \n"
+                       + "You can move between rooms by using directions: north, east, west, and south.\n";
+
+            case "get":
+                return "GET - Pick up an item from the current room.\n"
+                       + "Use the item's name to pick it up.\n";
+
+            case "drop":
+                return "DROP - Drop an item in the current room.\n"
+                       + "Specify the item's name to drop it.\n";
+
+            case "help":
+                return "HELP - Show this help message.\n";
+
+            default:
+                return "No help available for the topic: " + this.value;
+        }
+    }
+
+ public String toString() {   
 
             return "HELP" + this.value; 
 

@@ -18,7 +18,7 @@ public class Use extends Command {
   public Use(String equipmentName, String target) {
 
     this.equipmentName = equipmentName; 
-    this.value = target;
+    this.target = target;
     commandType = CommandType.valueOf("USE");
 }
 
@@ -28,12 +28,19 @@ public String execute(GameState gameState) {
 
     Room currentRoom = gameState.getMap().getCurrentRoom();
 
+    
+    
         // Check if the player has the specified equipment
         if (!player.hasEquipment(equipmentName)) {
             return "You do not have " + equipmentName;
         }
 
-        Equipment equipment = player.getEquipment(this.value);
+        Equipment equipment = player.getEquipment(equipmentName);
+            System.out.println("val: " + equipmentName);
+    System.out.println("player" + player);
+            System.out.println("equipment: " + equipment);
+            System.out.println("use" + equipment.getUseInformation().isUsed());
+    
 
         // Check if the equipment has already been used
         if (equipment.getUseInformation().isUsed()) {

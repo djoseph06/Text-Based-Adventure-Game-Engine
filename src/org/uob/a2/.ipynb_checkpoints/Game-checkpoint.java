@@ -19,7 +19,7 @@ public class Game {
     private static GameState gameState;        //private fields to create instances. 
     private static Parser parser;
     private static Tokeniser tokeniser;
-    private static boolean isRunning;
+    private static boolean isGameRunning;
 
     /**
      * Constructs a new Game instance.
@@ -49,14 +49,14 @@ public class Game {
             tokeniser = new Tokeniser();
 
             // Load the game state from a file (adjust file path as needed)
-            gameState = GameStateFileParser.parse("game.txt");
-            boolean isRunning = true;
+            gameState = GameStateFileParser.parse("data/game.txt");
+            boolean isGameRunning = true;
 
             System.out.println("Game setup complete. Welcome to the Adventure Game!");
         } catch (Exception e) {
             System.err.println("Error during setup: " + e.getMessage());
             e.printStackTrace();
-            boolean isRunning = false;
+            boolean isGameRunning = false;
         }
     }
 
@@ -65,15 +65,15 @@ public class Game {
      * Continuously reads input, tokenises it, and processes commands until the user decides to quit.
      */
     public static void start() {
-        if (!isRunning) {
-            System.out.println("Game cannot start due to errors.");
+        if (isGameRunning) {
+            System.out.println("Start Game");
             return;
         }
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("Type your commands to play the game. Type 'quit' to exit.");
 
-        while (isRunning) {
+        while (isGameRunning) {
             System.out.print(">>");
             String input = scanner.nextLine();
 

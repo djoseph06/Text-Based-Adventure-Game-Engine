@@ -15,6 +15,7 @@ public class Player {
 private String name; 
 private ArrayList<Item> inventory;
 private ArrayList<Equipment> equipment;
+    private int score = 0;
 
 
 public Player() {}
@@ -32,6 +33,10 @@ public Player(String name) {
         return name; 
     } 
 
+public int getScore()
+    {
+        return score;
+    }
 public ArrayList<Item> getInventory() {
     
      return inventory; 
@@ -61,6 +66,17 @@ for(Item item : inventory) {
 return null; 
 }
 
+    public void removeItemByName(String itemName) { 
+        Item found = null;
+        for(Item item : inventory) {
+            if(item.getName().equalsIgnoreCase(itemName)) {
+                 found = item;
+                break;
+             }
+        }
+        if (found != null)
+        removeItem(found);
+    }
 
  public void addItem(Item item) { 
  inventory.add(item); 
