@@ -15,97 +15,85 @@ import org.uob.a2.commands.*;
  */
 public class Parser {
 
-public Parser() {}
 
+    /**
+     * Parses a list of tokens into a Command object.
+     *
+     * @param tokens the list of tokens to parse
+     * @return the corresponding Command object
+     * @throws CommandErrorException if the input tokens are invalid
+     */
     public Command parse(ArrayList<Token> tokens) throws CommandErrorException {
         if (tokens == null || tokens.isEmpty()) {
-            throw new CommandErrorException("Please enter a valid command");
+            throw new CommandErrorException("No command entered.");
         }
 
-        Token commandToken = tokens.get(0);
+        Token firstToken = tokens.get(0); // Command type token
+        String argument = null;
 
-        // Ensure commandToken has a valid value
-        if (commandToken.getValue() == null) {
-            throw new CommandErrorException("Command token value is null.");
-        }
-
-        String commandType = commandToken.getValue().toLowerCase(); // Use the token's value in lowercase
-
-        String argument = "";
-
+        // Check for additional arguments
         if (tokens.size() > 1) {
-            StringBuilder command = new StringBuilder();
-            for (int i = 1; i < tokens.size(); i++) {
-                Token token = tokens.get(i);
-
-                // Ensure that the token has a valid value
-                if (token.getValue() == null) {
-                    throw new CommandErrorException("Token value is null at position " + i);
-                }
-
-                // Collect the argument if it's a VAR or PREPOSITION token
-                if (token.getTokenType() == TokenType.VAR || token.getTokenType() == TokenType.PREPOSITION) {
-                    command.append(token.getValue()).append(" ");
-                }
-            }
-
-            argument = command.toString().trim();
+            argument = tokens.get(1).getValue();
         }
 
-        switch (commandType) {
-            case "look":
-                return new Look(argument);
+        // Determine command type and validate arguments
+        switch (firstToken.getTokenType()) {
 
-            case "move":
-                System.out.println("MOVE command: argument = " + argument);
-                if (argument.isEmpty()) {
-                    throw new CommandErrorException("MOVE command requires a direction.");
-                }
+            case MOVE:
+                validateTokenCount(tokens, 2, "MOVE command requires a direction.");
                 return new Move(argument);
 
-            case "drop":
-                System.out.println("DROP command: argument = " + argument);
-                if (argument.isEmpty()) {
-                    throw new CommandErrorException("DROP command requires an item.");
-                }
-                return new Drop(argument);
-
-            case "get":
-                System.out.println("GET command: argument = " + argument);
-                if (argument.isEmpty()) {
-                    throw new CommandErrorException("GET command requires an item.");
-                }
+            case GET:
+                validateTokenCount(tokens, 2, "GET command requires an item name.");
                 return new Get(argument);
 
-            case "use":
-                return parseUse(tokens);
+            case DROP:
+                validateTokenCount(tokens, 2, "DROP command requires an item name.");
+                return new Drop(argument);
 
-            case "help":
+            case USE:
+                validateTokenCount(tokens, 4, "USE command requires an item and a target.");
+                String item = tokens.get(1).getValue();
+                String preposition = tokens.get(2).getValue();
+                String target = tokens.get(3).getValue();
+
+                if (!preposition.equalsIgnoreCase("on")) {
+                    throw new CommandErrorException("USE command format: USE <item> on <target>.");
+                }
+                return new Use(item, target);
+
+            case LOOK:
+                // LOOK command optionally takes a target argument
+                return new Look(argument);
+
+            case HELP:
+                // HELP command optionally takes a topic
                 return new Help(argument);
 
-            case "quit":
+            case STATUS:
+                
+                return new Status(argument);
+
+            case QUIT:
                 return new Quit();
 
             default:
-                throw new CommandErrorException("Unknown command: " + commandType);
+                throw new CommandErrorException("Unknown command: " + firstToken.getValue());
         }
     }
 
-    private Command parseUse(ArrayList<Token> tokens) throws CommandErrorException {
-        if (tokens.size() < 4) {
-            throw new CommandErrorException("USE command requires an item, a preposition, and a target.");
+    /**
+     * Validates the number of tokens in the input.
+     *
+     * @param tokens       the list of tokens
+     * @param expectedSize the expected number of tokens
+     * @param errorMessage the error message to throw if validation fails
+     * @throws CommandErrorException if the token count is incorrect
+     */
+    private void validateTokenCount(ArrayList<Token> tokens, int expectedSize, String errorMessage) throws CommandErrorException {
+        if (tokens.size() < expectedSize) {
+            throw new CommandErrorException(errorMessage);
         }
-
-        // Ensure tokens have valid values
-        String item = tokens.get(1).getValue();
-        Token preposition = tokens.get(2);
-        String target = tokens.get(3).getValue();
-
-        if (item == null || target == null || preposition == null || preposition.getTokenType() != TokenType.PREPOSITION) {
-            throw new CommandErrorException("USE command syntax is invalid. Ensure item, preposition, and target are provided.");
-        }
-
-        return new Use(item, target);
     }
 }
      

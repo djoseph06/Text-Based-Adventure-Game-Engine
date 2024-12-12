@@ -18,6 +18,7 @@ public class Exit extends GameObject {
     super(id, name, description, hidden);  
 
         this.nextRoom = nextRoom;
+        this.direction = direction; 
     }
 
 public String getDirection() {

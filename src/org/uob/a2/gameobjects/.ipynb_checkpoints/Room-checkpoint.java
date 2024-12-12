@@ -37,9 +37,9 @@ public ArrayList<Exit> getExits() {
     return exits; 
 }
 
-    public Exit getExitByDirection(String direction) {
+ public Exit getExitByDirection(String direction) {
     for (Exit exit : exits) {
-        if (exit.getDirection().equalsIgnoreCase(direction)) {
+        if (exit.getDirection() != null && exit.getDirection().equalsIgnoreCase(direction)) {
             return exit;
         }
     }

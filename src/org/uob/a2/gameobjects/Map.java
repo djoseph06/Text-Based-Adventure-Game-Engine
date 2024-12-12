@@ -46,7 +46,6 @@ public class Map {
 
 
 public void addRoom(Room room) {
-    System.out.println("adding room");
     rooms.add(room);
     this.map.put(room.getId(), room); 
 }

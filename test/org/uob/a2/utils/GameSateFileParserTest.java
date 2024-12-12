@@ -37,6 +37,7 @@ class GameStateFileParserTest {
 
             // Parse the file
             GameState gameState = GameStateFileParser.parse(tempFile.getAbsolutePath());
+           
 
             // Validate parsed game state
             testPassed = "Hero".equals(gameState.getPlayer().getName()) &&

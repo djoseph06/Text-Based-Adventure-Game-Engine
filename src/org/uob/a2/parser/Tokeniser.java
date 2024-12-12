@@ -54,8 +54,16 @@ public ArrayList<Token> getTokens() {
        case "use":
            tokenType = TokenType.USE; 
            break;
+    case "look":
+           tokenType = TokenType.LOOK;
+          break; 
+    case "status":
+           tokenType = TokenType.STATUS;
+            break;
+    case "help":
+           tokenType = TokenType.HELP; 
       
-      default:
+       default:
           if ("on".equals(word) || "with".equals(word)) {
                 tokenType = TokenType.PREPOSITION;
                     }

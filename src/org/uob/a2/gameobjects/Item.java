@@ -27,7 +27,7 @@ public class Item extends GameObject {
     public void setHidden(boolean hidden) {
         this.hidden = hidden;
     }
- 
+
 
 
      /**

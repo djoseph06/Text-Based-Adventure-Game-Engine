@@ -25,6 +25,7 @@ public class GameStateFileParser {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
             String line;
+            Room currentroom = null; 
 
             while ((line = reader.readLine()) != null) {
                 line = line.trim();
@@ -47,59 +48,78 @@ public class GameStateFileParser {
                         currentRoomId = value;  // Set the initial room
                         break;
 
-                    case "room":
-                        String[] roomData = value.split(",", 4);
-                        Room room = new Room(roomData[0].trim(), roomData[1].trim(), roomData[2].trim(), Boolean.parseBoolean(roomData[3].trim()));
-                        gameMap.addRoom(room);
-                        if (currentRoomId != null && currentRoomId.equals(roomData[0].trim())) {
-                            gameMap.setCurrentRoom(currentRoomId);  // Set the current room
+         case "room":
+         String[] roomData = value.split(",", 4);
+         Room room = new Room(roomData[0].trim(), roomData[1].trim(), roomData[2].trim(),  Boolean.parseBoolean(roomData[3].trim()));
+          gameMap.addRoom(room);
+        if (currentRoomId != null && currentRoomId.equals(roomData[0].trim())) {
+    gameMap.setCurrentRoom(currentRoomId);  // Set the current room
                         }
                         break;
 
-                    case "item":
-                        String[] itemData = value.split(",", 4);
-                        Item item = new Item(itemData[0].trim(), itemData[1].trim(), itemData[2].trim(), Boolean.parseBoolean(itemData[3].trim()));
-                        Room currentRoom = gameMap.getCurrentRoom();
-                        if (currentRoom != null) {
+    case "item":
+    String[] itemData = value.split(",", 4);
+    Item item = new Item(itemData[0].trim(), itemData[1].trim(), itemData[2].trim(), Boolean.parseBoolean(itemData[3].trim()));
+    Room currentRoom = gameMap.getCurrentRoom();
+if (currentRoom != null) {
                             currentRoom.addItem(item);  // Add item to the current room
                         }
                         break;
 
-                    case "equipment":
-                        String[] equipData = value.split(",", 8);
-                        Equipment equipment = new Equipment(equipData[0].trim(), equipData[1].trim(), equipData[2].trim(), Boolean.parseBoolean(equipData[3].trim()), 
-                            new UseInformation(false, equipData[4].trim(), equipData[5].trim(), equipData[6].trim(), equipData[7].trim()));
-                        currentRoom = gameMap.getCurrentRoom();
-                        if (currentRoom != null) {
+    case "equipment":
+    String[] equipData = value.split(",", 8);
+   Equipment equipment = new Equipment(equipData[0].trim(), equipData[1].trim(), equipData[2].trim(), Boolean.parseBoolean(equipData[3].trim()), 
+new UseInformation(false, equipData[4].trim(), equipData[5].trim(), equipData[6].trim(), equipData[7].trim()));
+    currentRoom = gameMap.getCurrentRoom();if (currentRoom != null) {
                             currentRoom.addEquipment(equipment);  // Add equipment to the current room
                         }
+                        
                         break;
-
-                    case "container":
-                        String[] containerData = value.split(",", 4);
-                        Feature container = new Feature(containerData[0].trim(), containerData[1].trim(), containerData[2].trim(), Boolean.parseBoolean(containerData[3].trim()));
-                        currentRoom = gameMap.getCurrentRoom();
-                        if (currentRoom != null) {
-                            currentRoom.addFeature(container);  // Add feature (container) to the current room
+   
+    case "container":
+    case "feature":
+    String[] featureData = value.split(",", 4);
+    Feature feature = new Feature(featureData[0].trim(), featureData[1].trim(),     featureData[2].trim(),Boolean.parseBoolean(featureData[3].trim()));
+currentRoom = gameMap.getCurrentRoom();
+    if (currentRoom != null) {
+                            currentRoom.addFeature(feature);  // Add feature (container) to the current room
                         }
                         break;
 
-                    case "exit":
-                        String[] exitData = value.split(",", 5);
-                        Exit exit = new Exit(exitData[0].trim(), exitData[1].trim(), exitData[2].trim(), exitData[3].trim(),        Boolean.parseBoolean(exitData[4].trim()));
-                        currentRoom = gameMap.getCurrentRoom();
-                        if (currentRoom != null) {
-                            currentRoom.addExit(exit);  // Add exit to the current room
-                        }
-                        break;
+ case "exit":    
+                        
+String[] exitData = value.split(",", 5);
 
-                    default:
-                        System.out.println("Unrecognized key: " + key);
+    if (exitData.length != 5) {
+        throw new IllegalArgumentException("Invalid exit definition: " + value);
+    }
+
+    String id = exitData[0].trim();           // Exit ID
+    String direction = exitData[1].trim();    // Direction (e.g., north, south, east)
+    String description = exitData[2].trim();  // Exit description
+    String nextRoom = exitData[3].trim();     // Next room ID
+    boolean hidden = Boolean.parseBoolean(exitData[4].trim()); // Hidden status
+
+    // Create and add the exit
+    Exit exit = new Exit(id, direction, description, nextRoom, hidden);
+    currentRoom = gameMap.getCurrentRoom();
+    
+    if (currentRoom != null) {
+        currentRoom.addExit(exit);  // Add the exit to the current room
+    } else {
+        
+         System.err.println("Error: Attempted to add exit to a null room.");
+    }
+    break;
+
+        default:
+                        
+                break;
                 }
             }
 
         } catch (IOException e) {
-            e.printStackTrace();  // Handle potential IOExceptions during file reading
+             throw new RuntimeException("Error reading game state file: " + filename, e);
         }
 
         // Ensure the current room is set

@@ -1,0 +1,61 @@
+player:Daniel
+map:r1
+
+# Room 1: Entrance Hall
+room:r1,Entrance Hall,You are in a grand entrance hall with marble floors.,false
+item:m1,map,An old and faded map of the castle,false
+item:k1,key,A small bronze key,false
+feature:b1,bookshelf,An old bookshelf with a suspicious gap.,false
+exit:e1,north,A heavy hardwood door leading to the dining room,r2,false
+exit:e2,east,A hallway leading to the study,r3,false
+
+# Room 2 : Living Room
+room:r3,Living Room,a large dark living room with oakwood furniture,false
+equipment:l1,lamp,A small oil lamp that could light your way,false,reveal,b1,r7,The lamp reveals a hidden passage behind the bookshelf.
+exit:e5,west,A hallway leading back to the entrance hall,r1,false
+exit:e6,north,A wooden door leading to the library,r5,false
+
+# Room 2: Dining Room
+room:r2,Dining Room,A dining room with a dusty table.,false
+feature:c1,chest,A locked oak chest in the corner.,true
+exit:e3,south,A heavy oak door leading back to the entrance hall,r1,false
+exit:e4,east,A door leading to the kitchen,r4,false
+
+
+# Room 4: Kitchen
+room:r4,Kitchen,The kitchen smells of rot and decay.,false
+item:a1,apple,An old apple, still edible,false
+exit:e7,west,A door leading back to the dining room,r2,false
+exit:e8,north,A door leading to the pantry,r6,false
+
+# Room 5: Library
+room:r5,Library,A grand library with towering shelves.,false
+feature:s1,bookshelf,A suspicious bookshelf with missing books,false
+exit:e9,south,A wooden door leading back to the study,r3,false
+exit:e10,east,A hidden door leading to the secret room,r7,true
+
+# Room 6: Pantry
+room:r6,Pantry,A small pantry filled with broken jars.,false
+item:h1,hammer,A rusty hammer, heavy but sturdy,false
+exit:e11,south,A door leading back to the kitchen,r4,false
+
+# Room 7: Secret Room
+room:r7,Secret Room,A hidden chamber filled with treasures.,false
+equipment:s2,sword,A silver sword with intricate engravings,false,open,c1,r2,You use the sword to unlock the chest in the Dining Room.
+item:j1,jewel,A sparkling jewel,false
+exit:e12,west,A hidden door leading back to the library,r5,true
+
+# Room 8: Dungeon
+room:r8,Dungeon,A cold, dark dungeon with chains hanging from the walls.,false
+item:t1,torch,An unlit torch, it could be useful,false
+exit:e13,up,A narrow passage leading to the basement,r9,false
+
+# Room 9: Basement
+room:r9,Basement,A damp basement with a faint smell of mildew.,false
+exit:e14,down,A passage leading back to the dungeon,r8,false
+exit:e15,up,A ladder leading back to the storage room,r10,false
+
+# Room 10: Storage Room
+room:r10,Storage Room,An old storage room filled with dusty crates.,false
+feature:b2,barrel,An old barrel that looks heavy.,false
+exit:e16,down,A ladder leading back to the basement,r9,false

@@ -34,7 +34,7 @@ public class Drop extends Command {
             Item droppedItem = player.getItem(this.value); // Get the item using this.value
             player.removeItem(droppedItem); // Remove the item from the player
             currentRoom.addItem(droppedItem); // Add item to the room
-            return "You drop: " + this.value; // Success message
+            return "You drop: " + this.value;
         }
 
         // If not an item, check if it's equipment
@@ -42,7 +42,7 @@ public class Drop extends Command {
             Equipment droppedEquipment = player.getEquipment(this.value); // Get the equipment using this.value
             player.removeEquipment(droppedEquipment); // Remove the equipment from the player
             currentRoom.addEquipment(droppedEquipment); // Add equipment to the room
-            return "You drop: " + this.value; // Success message
+            return "You drop: " + this.value; 
         }
         
             

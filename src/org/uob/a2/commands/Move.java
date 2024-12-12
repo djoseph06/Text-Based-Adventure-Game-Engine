@@ -12,16 +12,20 @@ import org.uob.a2.gameobjects.*;
  */
 public class Move extends Command {
 
-private String direction; 
+private final String direction; 
 
   
 public Move(String direction) {
- this.direction = direction;
+ 
+this.value = direction; 
+this.direction = direction;
  this.commandType = CommandType.valueOf("MOVE");
 }
     
 public String execute(GameState gameState) {
     Room currentRoom = gameState.getMap().getCurrentRoom();
+     
+   System.out.println("You are currently in: " + currentRoom.getName());
 
         // Find the exit in the specified direction
         Exit exit = currentRoom.getExitByDirection(direction);
@@ -36,14 +40,16 @@ public String execute(GameState gameState) {
         }
 
         gameState.getMap().setCurrentRoom(nextRoom.getId());
-        return "Moving towards " + direction + "\n";
-    }
+        
+    return "You move " + direction + " and arrive at: " + nextRoom.getName() + "\n" + nextRoom.getDescription();
+    
+}
 
 
 @Override
     public String toString() {
 
-        return "MOVE" + this.value; 
+        return "MOVE " + this.value; 
     }
 
 }

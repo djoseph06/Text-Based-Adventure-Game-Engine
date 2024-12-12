@@ -14,6 +14,8 @@ public Equipment(String id, String name, String description, boolean hidden, Use
     }
 
 
+
+
 public void setUseInformation(UseInformation useInformation) {
     
     this.useInformation = useInformation;
