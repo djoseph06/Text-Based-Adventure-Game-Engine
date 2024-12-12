@@ -51,14 +51,19 @@ public class Get extends Command {
             return "You pick up: " + this.value;
         }
 
+
         // If the item or equipment doesn't exist in the room
         return "No " + this.value + " to get.";
-    }
-      
+
+
+  }
   
   public String toString() {
 
         return "GET" + this.value; 
     }
 }
-  
+  /**
+ * Represents the get command, allowing the player to pick up an item or equipment from the current room 
+ * and add it to their inventory or equipment list. Player gains points when items are picked up.
+ */

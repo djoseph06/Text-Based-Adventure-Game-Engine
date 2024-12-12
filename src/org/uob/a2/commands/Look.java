@@ -20,103 +20,75 @@ private String target;
        this.commandType = CommandType.valueOf("LOOK"); 
 }
 
-public String execute(GameState gameState) {
+   @Override
+    public String execute(GameState gameState) {
         Room currentRoom = gameState.getMap().getCurrentRoom();
 
-        // Default behavior is to "look" at the room if no target is provided
-        String target = (this.value == null || this.value.isEmpty()) ? "room" : this.value;
+        // Handle "look room"
+        if (this.value == null || this.value.isEmpty() || this.value.equalsIgnoreCase("room")) {
+            StringBuilder roomDescription = new StringBuilder();
+            roomDescription.append(currentRoom.getDescription()).append("\n");
 
-        switch (target.toLowerCase()) {
-            case "room":
-                String roomDescription = "You are in the " + currentRoom.getName() + "\n" + currentRoom.getDescription() + "\n";
-
-                // Show items in the room
-                if (!currentRoom.getItems().isEmpty()) {
-                    roomDescription += "Items in this room:\n";
-                    for (Item item : currentRoom.getItems()) {
-                        if (!item.getHidden()) {
-                            roomDescription += item.getName() + ": " + item.getDescription() + "\n";
-                        }
-                    }
+            // Show visible items
+            for (Item item : currentRoom.getItems()) {
+                if (!item.getHidden()) {
+                    roomDescription.append(item.getName()).append(": ").append(item.getDescription()).append("\n");
                 }
+            }
 
-                // Show features in the room
-                if (!currentRoom.getFeatures().isEmpty()) {
-                    roomDescription += "Features in this room:\n";
-                    for (Feature feature : currentRoom.getFeatures()) {
-                        if (!feature.getHidden()) {
-                            roomDescription += feature.getName() + ": " + feature.getDescription() + "\n";
-                        }
-                    }
+            // Show visible equipment
+            for (Equipment equipment : currentRoom.getEquipments()) {
+                if (!equipment.getHidden()) {
+                    roomDescription.append(equipment.getName()).append(": ").append(equipment.getDescription()).append("\n");
                 }
+            }
 
-                // Show exits in the room
-                if (!currentRoom.getExits().isEmpty()) {
-                    roomDescription += "Exits in this room:\n";
-                    for (Exit exit : currentRoom.getExits()) {
-                        if (!exit.getHidden()) {
-                            roomDescription += exit.getName() + ": " + exit.getDescription() + "\n";
-                        }
-                    }
-                }
-
-                return roomDescription.trim();
-
-            case "features":
-                String featuresDescription = "";
-                if (currentRoom.getFeatures().isEmpty()) {
-                    featuresDescription = "There are no features visible in this room.";
-                } else {
-                    featuresDescription = "Features in this room:\n";
-                    for (Feature feature : currentRoom.getFeatures()) {
-                        if (!feature.getHidden()) {
-                            featuresDescription += feature.getName() + ": " + feature.getDescription() + "\n";
-                        }
-                    }
-                }
-                return featuresDescription.trim();
-
-            case "exits":
-                String exitsDescription = "";
-                if (currentRoom.getExits().isEmpty()) {
-                    exitsDescription = "No exits in this room.";
-                } else {
-                    exitsDescription = "Exits in this room:\n";
-                    for (Exit exit : currentRoom.getExits()) {
-                        if (!exit.getHidden()) {
-                            exitsDescription += exit.getName() + ": " + exit.getDescription() + "\n";
-                        }
-                    }
-                }
-                return exitsDescription.trim();
-
-            default:
-                // Look for a specific item
-                Item item = currentRoom.getItemByName(this.value);
-                if (item != null && !item.getHidden()) {
-                    return "Item: " + item.getName() + "\n" + item.getDescription();
-                }
-
-                // Look for a specific feature
-                Feature feature = currentRoom.getFeatureByName(this.value);
-                if (feature != null && !feature.getHidden()) {
-                    return "Feature: " + feature.getName() + "\n" + feature.getDescription();
-                }
-
-                // Look for specific equipment
-                Equipment equipment = currentRoom.getEquipmentByName(this.value);
-                if (equipment != null && !equipment.getHidden()) {
-                    return "Equipment: " + equipment.getName() + "\n" + equipment.getDescription();
-                }
-
-                // If no match is found, return an empty string
-                return "";
+            return roomDescription.toString().trim();
         }
+
+        // Handle "look exits"
+        if (this.value.equalsIgnoreCase("exits")) {
+            StringBuilder exitsDescription = new StringBuilder("The available exits are:\n");
+            for (Exit exit : currentRoom.getExits()) {
+                if (!exit.getHidden()) {
+                    exitsDescription.append("- ").append(exit.getDescription()).append("\n");
+                }
+            }
+            return exitsDescription.toString().trim();
+        }
+
+        // Handle "look features"
+        if (this.value.equalsIgnoreCase("features")) {
+            StringBuilder featuresDescription = new StringBuilder("You also see:\n");
+            for (Feature feature : currentRoom.getFeatures()) {
+                if (!feature.getHidden()) {
+                    featuresDescription.append("- ").append(feature.getName()).append(": ").append(feature.getDescription()).append("\n");
+                }
+            }
+            return featuresDescription.toString().trim();
+        }
+
+        // Handle looking at a specific item
+        Item item = currentRoom.getItemByName(this.value);
+        if (item != null && !item.getHidden()) {
+            return item.getDescription();
+        }
+
+        // Handle looking at a specific feature
+        Feature feature = currentRoom.getFeatureByName(this.value);
+        if (feature != null && !feature.getHidden()) {
+            return feature.getDescription();
+        }
+
+        // Handle looking at hidden objects
+        return "";
     }
+
+    
 
     @Override
     public String toString() {
-        return "LOOK " + (this.value != null ? this.value : "");
+        return "LOOK " + (this.value != null ? this.value : "room");
     }
 }
 

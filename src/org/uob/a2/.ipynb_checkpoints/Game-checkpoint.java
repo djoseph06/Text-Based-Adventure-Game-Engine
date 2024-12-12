@@ -31,7 +31,7 @@ public class Game {
 
     /**
      * Sets up the game by initializing the game state, parser, and tokeniser.
-     * Loads the game data from a file.
+     * Loads the game data from the game file.
      */
     public static void setup() {
         System.out.println("Setting up the game...");
@@ -45,7 +45,7 @@ public class Game {
             gameState = GameStateFileParser.parse("data/Game.txt");
 
             isGameRunning = true; // Mark the game as running
-            System.out.println("Game setup complete. Welcome to the Adventure Game!");
+            System.out.println("Game setup complete. Welcome to the Escape Adventure Game!");
         } catch (Exception e) {
             System.err.println("Error during setup: " + e.getMessage());
             e.printStackTrace();
@@ -63,7 +63,7 @@ public class Game {
         }
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Type your commands to play the game. Type 'quit' to exit.");
+        System.out.println("Enter commands to play the game. Type 'quit' to exit.");
 
         while (isGameRunning) {
             System.out.print(">> ");
@@ -95,8 +95,7 @@ public class Game {
 
     /**
      * Processes a single game turn by executing the given command.
-     *
-     * @param command the command to execute
+    
      */
     public static void turn(Command command) {
         if (command != null) {

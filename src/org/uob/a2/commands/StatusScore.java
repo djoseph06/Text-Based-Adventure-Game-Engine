@@ -1,11 +1,11 @@
 package org.uob.a2.commands;
 
-import org.uob.a2.gameobjects.GameState;
+import org.uob.a2.gameobjects.*;
 
 public class StatusScore extends Command {
 
     public StatusScore() {
-        // super(null, null); // No CommandType association
+
     }
 
     @Override

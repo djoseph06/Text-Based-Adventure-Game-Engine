@@ -15,7 +15,7 @@ public class Player {
 private String name; 
 private ArrayList<Item> inventory;
 private ArrayList<Equipment> equipment;
-    private int score = 0;
+private int score; 
 
 
 public Player() {}
@@ -24,6 +24,7 @@ public Player() {}
 public Player(String name) {
     
     this.name = name; 
+    this.score = 100; 
     this.inventory = new ArrayList<Item>();
     this.equipment = new ArrayList<Equipment>();
 }
@@ -33,10 +34,18 @@ public Player(String name) {
         return name; 
     } 
 
-public int getScore()
-    {
+public int getScore() {
         return score;
     }
+
+    public void addScore(int points) {
+        this.score += points;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
 public ArrayList<Item> getInventory() {
     
      return inventory; 

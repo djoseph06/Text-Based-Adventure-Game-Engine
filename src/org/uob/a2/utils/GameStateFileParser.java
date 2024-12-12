@@ -76,8 +76,8 @@ new UseInformation(false, equipData[4].trim(), equipData[5].trim(), equipData[6]
                         
                         break;
    
-    case "container":
-    case "feature":
+  case "container":
+  case "feature":
     String[] featureData = value.split(",", 4);
     Feature feature = new Feature(featureData[0].trim(), featureData[1].trim(),     featureData[2].trim(),Boolean.parseBoolean(featureData[3].trim()));
 currentRoom = gameMap.getCurrentRoom();

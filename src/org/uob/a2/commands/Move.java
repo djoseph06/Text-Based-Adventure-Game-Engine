@@ -19,39 +19,23 @@ public Move(String direction) {
  
 this.value = direction; 
 this.direction = direction;
- this.commandType = CommandType.valueOf("MOVE");
+this.commandType = CommandType.valueOf("MOVE");
 }
     
 public String execute(GameState gameState) {
-    Room currentRoom = gameState.getMap().getCurrentRoom();
-     
-   System.out.println("You are currently in: " + currentRoom.getName());
 
-        // Find the exit in the specified direction
-        Exit exit = currentRoom.getExitByDirection(direction);
-        if (exit == null || exit.getHidden()) {
-            return "No exit found in that direction.";
+     for (Exit correctExit : gameState.getMap().getCurrentRoom().getExits()) {
+        if (correctExit.getName().equalsIgnoreCase(this.value) && !correctExit.getHidden()) {
+            gameState.getMap().setCurrentRoom(correctExit.getNextRoom());
+            return "Moving towards " + this.value + "\n";
         }
-
-        // Update the current room to the next room
-        Room nextRoom = gameState.getMap().getRoom(exit.getNextRoom());
-        if (nextRoom == null) {
-            return "The next room is inaccessible.";
-        }
-
-        gameState.getMap().setCurrentRoom(nextRoom.getId());
-        
-    return "You move " + direction + " and arrive at: " + nextRoom.getName() + "\n" + nextRoom.getDescription();
-    
-}
-
-
-@Override
-    public String toString() {
-
-        return "MOVE " + this.value; 
     }
 
+    return "No exit found in that direction.";
 }
 
+public String toString() {
+    return "MOVE: " + this.value;
+}
+}
             

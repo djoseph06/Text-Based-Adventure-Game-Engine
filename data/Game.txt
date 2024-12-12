@@ -1,61 +1,63 @@
+
 player:Daniel
 map:r1
 
 # Room 1: Entrance Hall
 room:r1,Entrance Hall,You are in a grand entrance hall with marble floors.,false
-item:m1,map,An old and faded map of the castle,false
-item:k1,key,A small bronze key,false
-feature:b1,bookshelf,An old bookshelf with a suspicious gap.,false
-exit:e1,north,A heavy hardwood door leading to the dining room,r2,false
-exit:e2,east,A hallway leading to the study,r3,false
+item:m1,map,An old map showing parts of the castle.,false
+feature:b1,bookshelf,A suspicious bookshelf with missing books.,false
+exit:e1,east,A wooden door leading to the living room.,r2,false
+exit:e2,north,A large door leading to the library.,r3,false
 
-# Room 2 : Living Room
-room:r3,Living Room,a large dark living room with oakwood furniture,false
-equipment:l1,lamp,A small oil lamp that could light your way,false,reveal,b1,r7,The lamp reveals a hidden passage behind the bookshelf.
-exit:e5,west,A hallway leading back to the entrance hall,r1,false
-exit:e6,north,A wooden door leading to the library,r5,false
+# Room 2: Living Room
+room:r2,Living Room,A cozy living room with worn-out furniture.,false
+item:a1,apple,A shiny red apple.,false
+exit:e3,west,A wooden door leading back to the entrance hall.,r1,false
+exit:e4,east,A passage leading to the hidden passage.,r4,false
 
-# Room 2: Dining Room
-room:r2,Dining Room,A dining room with a dusty table.,false
-feature:c1,chest,A locked oak chest in the corner.,true
-exit:e3,south,A heavy oak door leading back to the entrance hall,r1,false
-exit:e4,east,A door leading to the kitchen,r4,false
+# Room 3: Library
+room:r3,Library,A dusty library filled with ancient books.,false
+item:t1,torch,An unlit torch, perhaps useful later.,false
+feature:b2,hidden door,A hidden door behind a shelf.,false
+exit:e5,south,A large door leading back to the entrance hall.,r1,false
+exit:e6,down,A staircase leading to the underground dungeon.,r5,false
 
+# Room 4: Hidden Passage
+room:r4,Hidden Passage,A narrow passage illuminated by faint light.,false
+exit:e7,west,A passage leading back to the living room.,r2,false
+exit:e8,down,A steep staircase leading to the underground dungeon.,r5,false
 
-# Room 4: Kitchen
-room:r4,Kitchen,The kitchen smells of rot and decay.,false
-item:a1,apple,An old apple, still edible,false
-exit:e7,west,A door leading back to the dining room,r2,false
-exit:e8,north,A door leading to the pantry,r6,false
+# Room 5: Underground Dungeon
+room:r5,Underground Dungeon,A dark, damp dungeon with eerie sounds.,false
+item:k1,key,A rusty iron key.,false
+exit:e9,up,A staircase leading back to the library.,r3,false
+exit:e10,east,A corridor leading to the treasure room.,r6,false
 
-# Room 5: Library
-room:r5,Library,A grand library with towering shelves.,false
-feature:s1,bookshelf,A suspicious bookshelf with missing books,false
-exit:e9,south,A wooden door leading back to the study,r3,false
-exit:e10,east,A hidden door leading to the secret room,r7,true
+# Room 6: Treasure Room
+room:r6,Treasure Room,A glittering room with a locked chest.,false
+feature:c1,chest,A large locked chest in the center of the room.,true
+equipment:s1,sword,An ancient sword, hidden inside the chest,false,open,c1,r6,You use the key to unlock the chest and retrieve the sword.
+exit:e11,west,A corridor leading back to the dungeon.,r5,false
+exit:e12,north,A heavy iron door leading to the lower dungeon.,r7,false
 
-# Room 6: Pantry
-room:r6,Pantry,A small pantry filled with broken jars.,false
-item:h1,hammer,A rusty hammer, heavy but sturdy,false
-exit:e11,south,A door leading back to the kitchen,r4,false
+# Room 7: Lower Dungeon
+room:r7,Lower Dungeon,The air feels heavy, and shadows move along the walls.,false
+item:g1,gem,A glowing gem providing faint light.,false
+exit:e13,south,A door leading back to the treasure room.,r6,false
+exit:e14,north,A hallway leading to the dark room.,r8,false
 
-# Room 7: Secret Room
-room:r7,Secret Room,A hidden chamber filled with treasures.,false
-equipment:s2,sword,A silver sword with intricate engravings,false,open,c1,r2,You use the sword to unlock the chest in the Dining Room.
-item:j1,jewel,A sparkling jewel,false
-exit:e12,west,A hidden door leading back to the library,r5,true
+# Room 8: Dark Room
+room:r8,Dark Room,A pitch-black room where you hear faint scratching.,false
+exit:e15,south,A hallway leading back to the lower dungeon.,r7,false
+exit:e16,north,A massive wooden door leading to the dragon's lair.,r9,false
 
-# Room 8: Dungeon
-room:r8,Dungeon,A cold, dark dungeon with chains hanging from the walls.,false
-item:t1,torch,An unlit torch, it could be useful,false
-exit:e13,up,A narrow passage leading to the basement,r9,false
+# Room 9: Dragon's Lair
+room:r9,Dragon's Lair,The lair of a terrifying dragon blocking the exit.,false
+feature:m1,dragon,A ferocious dragon blocking your way.,false
+equipment:flag,victory flag,The flag of victory,false,defeat,m1,r9,Congratulations! You slay the dragon with the sword and claim victory!
+exit:e17,south,A massive door leading back to the dark room.,r8,false
+exit:e18,north,A bright doorway leading outside.,r10,false
 
-# Room 9: Basement
-room:r9,Basement,A damp basement with a faint smell of mildew.,false
-exit:e14,down,A passage leading back to the dungeon,r8,false
-exit:e15,up,A ladder leading back to the storage room,r10,false
-
-# Room 10: Storage Room
-room:r10,Storage Room,An old storage room filled with dusty crates.,false
-feature:b2,barrel,An old barrel that looks heavy.,false
-exit:e16,down,A ladder leading back to the basement,r9,false
+# Room 10: Outside
+room:r10,Outside,You step into the fresh air, victorious and free!,false
+exit:e19,south,A doorway leading back to the dragon's lair.,r9,false

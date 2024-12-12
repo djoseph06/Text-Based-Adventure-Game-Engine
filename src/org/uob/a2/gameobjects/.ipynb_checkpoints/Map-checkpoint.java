@@ -50,10 +50,15 @@ public void addRoom(Room room) {
     this.map.put(room.getId(), room); 
 }
     
-public void setCurrentRoom(String roomId) { 
- 
- this.currentRoom = map.get(roomId); 
+public void setCurrentRoom(String roomId) {
+    Room room = getRoom(roomId);
+    if (room != null) {
+        this.currentRoom = room;
+    } else {
+        System.err.println("Error: Room with ID '" + roomId + "' does not exist.");
+    }
 }
+
     
  public ArrayList<Room> getRooms() {
         return this.rooms; 

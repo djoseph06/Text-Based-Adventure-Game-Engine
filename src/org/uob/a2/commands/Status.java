@@ -52,6 +52,9 @@ public Status(String topic) {
             case "player":
                 // Return basic player information
                 return "Player: " + player.getName();
+            
+            case "map":
+                return displayMap(gameState);
 
             default:
                 // Check for specific items
@@ -70,6 +73,54 @@ public Status(String topic) {
                 return "";
         }
     }
+
+        
+    public String displayMap(GameState gameState) {
+        // Define a 5x5 grid map
+        int rows = 5;
+        int cols = 5;
+        String[][] grid = new String[rows][cols];
+
+        // Initialize grid with dots
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                grid[r][c] = ".";
+            }
+        }
+
+        // Hardcode room positions
+        grid[0][2] = "E";  // Entrance Hall
+        grid[1][2] = "L";  // Living Room
+        grid[2][2] = "D";  // Underground Dungeon
+        grid[2][1] = "T";  // Treasure Room
+        grid[2][3] = "L2"; // Lower Dungeon
+        grid[3][1] = "DR"; // Dark Room
+        grid[3][3] = "DL"; // Dragon's Lair
+        grid[4][2] = "O";  // Outside
+
+        // Mark the current room
+        Room currentRoom = gameState.getMap().getCurrentRoom();
+        String currentRoomId = currentRoom.getId();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c].equalsIgnoreCase(currentRoomId)) {
+                    grid[r][c] = "*";  
+                }
+            }
+        }
+
+        // Build the map display string
+        StringBuilder mapOutput = new StringBuilder(" Map:\n");
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                mapOutput.append(grid[r][c]).append(" ");
+            }
+            mapOutput.append("\n");
+        }
+
+        return mapOutput.toString();
+    }
+    
 
     @Override
     public String toString() {

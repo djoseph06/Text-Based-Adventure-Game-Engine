@@ -13,56 +13,51 @@ import org.uob.a2.gameobjects.*;
  */
 public class Help extends Command {
 
-  private String value; 
-
+ private String value; // Topic for specific help
 
     public Help(String topic) {
+        this.value = (topic != null) ? topic : ""; // Ensure null is handled
+        this.commandType = CommandType.valueOf("HELP");
+    }
 
-   this.value = topic != null ? topic : ""; 
-  this.commandType = CommandType.valueOf("HELP"); 
-
-}
- public String execute(GameState gameState) {
-     if (this.value.isEmpty()) {
-            return "Welcome to the game!\n"
-                   +"Available commands:\n"
-                   + "MOVE [direction]\n"
-                   + "GET \n"
-                   + "DROP\n"
-                   + "HELP\n";
+    @Override
+    public String execute(GameState gameState) {
+        // General help message (when no topic is specified)
+        if (this.value.isEmpty()) {
+            return "Welcome to the game!\n" +
+                   "Available commands:\n" +
+                   "- MOVE [direction]: Move to a specified direction (e.g., north, east).\n" +
+                   "- GET [item]: Pick up an item from the room.\n" +
+                   "- DROP [item]: Drop an item into the current room.\n" +
+                   "- HELP [topic]: Show help for a specific command.\n" +
+                   "- STATUS: Showing player status.\n" +
+                   "- QUIT: Quit the game.\n";
         }
 
-        String topic = this.value != null ? this.value.toLowerCase() : ""; // Convert to lowercase for case-insensitive comparison
-
-        switch (topic) {
+        // Specific help topics
+        switch (this.value.toLowerCase()) {
             case "move":
-                return "MOVE Command: Use the 'move' command to move in the specified direction. \n"
-                       + "You can move between rooms by using directions: north, east, west, and south.\n";
-
+                return "MOVE Command:\n" +
+                       "Use 'move [direction]' to move to a specified connected room (e.g., north, east).";
             case "get":
-                return "GET - Pick up an item from the current room.\n"
-                       + "Use the item's name to pick it up.\n";
-
+                return "GET Command:\n" +
+                       "Use 'get [item]' to pick up an item from the current room.";
             case "drop":
-                return "DROP - Drop an item in the current room.\n"
-                       + "Specify the item's name to drop it.\n";
-
+                return "DROP Command:\n" +
+                       "Use 'drop [item]' to drop an item into the current room.";
             case "help":
-                return "HELP - Show this help message.\n";
-
+                return "HELP Command:\n" +
+                       "Use 'help [topic]' to display help for a specific command.";
             default:
                 return "No help available for the topic: " + this.value;
         }
     }
 
- public String toString() {   
-
-            return "HELP" + this.value; 
-
-                }
- }
-
-
+    @Override
+    public String toString() {
+        return "HELP " + (this.value.isEmpty() ? "" : "" + this.value);
+    }
+}
 
 
 
